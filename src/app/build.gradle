@@ -20,6 +20,7 @@ android {
             def ksAlias = System.getenv("KEY_ALIAS")
             def ksKeyPass = System.getenv("KEY_PASSWORD")
             if (ksPath) {
+                if (!file(ksPath).exists()) { throw new GradleException("Keystore no encontrado: " + ksPath) }
                 storeFile file(ksPath)
                 storePassword ksPass
                 keyAlias ksAlias

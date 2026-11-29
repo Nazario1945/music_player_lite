@@ -18,7 +18,7 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > ../release.keystore
+          echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
           ls -la ../release.keystore
       - name: chmod gradlew
         working-directory: src
@@ -26,7 +26,7 @@ jobs:
       - name: Build signed release APK
         working-directory: src
         env:
-          KEYSTORE_PATH: ${{ github.workspace }}/release.keystore
+          KEYSTORE_PATH: ${{ github.workspace }}/src/release.keystore
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
