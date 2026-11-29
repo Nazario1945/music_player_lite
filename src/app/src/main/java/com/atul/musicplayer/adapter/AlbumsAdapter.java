@@ -13,7 +13,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.atul.musicplayer.R;
 import com.atul.musicplayer.listener.AlbumSelectListener;
 import com.atul.musicplayer.model.Album;
-import com.bumptech.glide.Glide;
 
 import java.util.List;
 import java.util.Locale;
@@ -47,10 +46,7 @@ public class AlbumsAdapter extends RecyclerView.Adapter<AlbumsAdapter.MyViewHold
                 holder.itemView.getContext().getResources().getQuantityString(
                         R.plurals.song_count, count, count)));
 
-        Glide.with(holder.albumArt.getContext())
-                .load(albumList.get(position).music.get(0).albumArt)
-                .placeholder(R.drawable.ic_album_art)
-                .into(holder.albumArt);
+        holder.albumArt.setImageResource(R.drawable.ic_album_art);
     }
 
     @Override

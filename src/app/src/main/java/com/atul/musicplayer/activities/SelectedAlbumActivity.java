@@ -15,7 +15,6 @@ import com.atul.musicplayer.adapter.SongsAdapter;
 import com.atul.musicplayer.helper.ThemeHelper;
 import com.atul.musicplayer.listener.MusicSelectListener;
 import com.atul.musicplayer.model.Album;
-import com.bumptech.glide.Glide;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
@@ -83,9 +82,6 @@ public class SelectedAlbumActivity extends AppCompatActivity {
                 getResources().getQuantityString(
                         R.plurals.song_count, album.music.size(), album.music.size())));
 
-        Glide.with(this)
-                .load(album.music.get(0).albumArt)
-                .placeholder(R.drawable.ic_album_art)
-                .into(albumArt);
+        albumArt.setImageResource(R.drawable.ic_album_art);
     }
 }

@@ -33,7 +33,6 @@ import com.atul.musicplayer.player.PlayerBuilder;
 import com.atul.musicplayer.player.PlayerListener;
 import com.atul.musicplayer.player.PlayerManager;
 import com.atul.musicplayer.viewmodel.MainViewModel;
-import com.bumptech.glide.Glide;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
@@ -243,10 +242,7 @@ public class MainActivity extends AppCompatActivity
         playerView.setVisibility(View.VISIBLE);
 
         if (albumState)
-            Glide.with(getApplicationContext())
-                    .load(music.albumArt)
-                    .centerCrop()
-                    .into(albumArt);
+            albumArt.setImageResource(R.drawable.ic_album_art);
 
         if (playerManager != null && playerManager.isPlaying())
             play_pause.setImageResource(R.drawable.ic_controls_pause);

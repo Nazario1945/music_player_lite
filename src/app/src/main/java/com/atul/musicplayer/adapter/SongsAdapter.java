@@ -15,7 +15,6 @@ import com.atul.musicplayer.R;
 import com.atul.musicplayer.helper.MusicLibraryHelper;
 import com.atul.musicplayer.listener.MusicSelectListener;
 import com.atul.musicplayer.model.Music;
-import com.bumptech.glide.Glide;
 import com.google.android.material.card.MaterialCardView;
 
 import java.util.ArrayList;
@@ -62,14 +61,7 @@ public class SongsAdapter extends RecyclerView.Adapter<SongsAdapter.MyViewHolder
             );
 
         if (state) {
-            if (!music.albumArt.isEmpty()) {
-                Glide.with(holder.albumArt.getContext())
-                        .load(music.albumArt)
-                        .placeholder(R.drawable.ic_album_art)
-                        .into(holder.albumArt);
-            } else {
-                holder.albumArt.setImageResource(R.drawable.ic_album_art);
-            }
+            holder.albumArt.setImageResource(R.drawable.ic_album_art);
         } else {
             holder.albumArtLayout.setVisibility(View.GONE);
         }

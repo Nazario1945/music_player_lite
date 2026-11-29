@@ -13,7 +13,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.atul.musicplayer.R;
 import com.atul.musicplayer.listener.AlbumSelectListener;
 import com.atul.musicplayer.model.Album;
-import com.bumptech.glide.Glide;
 
 import java.util.List;
 
@@ -38,10 +37,7 @@ public class HorizontalAlbumsAdapter extends RecyclerView.Adapter<HorizontalAlbu
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         holder.albumTitle.setText(albumList.get(position).title);
-        Glide.with(holder.albumArt.getContext())
-                .load(albumList.get(position).music.get(0).albumArt)
-                .placeholder(R.drawable.ic_album_art)
-                .into(holder.albumArt);
+        holder.albumArt.setImageResource(R.drawable.ic_album_art);
     }
 
     @Override

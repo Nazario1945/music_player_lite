@@ -16,7 +16,6 @@ import com.atul.musicplayer.model.Music;
 import com.atul.musicplayer.player.PlayerListener;
 import com.atul.musicplayer.player.PlayerManager;
 import com.atul.musicplayer.player.PlayerQueue;
-import com.bumptech.glide.Glide;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import java.util.Locale;
@@ -108,10 +107,7 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
         songAlbum.setText(String.format(Locale.getDefault(), "%s • %s",
                 music.artist, music.album));
 
-        Glide.with(getContext().getApplicationContext())
-                .load(music.albumArt)
-                .placeholder(R.drawable.ic_album_art)
-                .into(albumArt);
+        albumArt.setImageResource(R.drawable.ic_album_art);
 
         int icon = playerManager.isPlaying() ? R.drawable.ic_controls_pause : R.drawable.ic_controls_play;
         playPauseControl.setImageResource(icon);
