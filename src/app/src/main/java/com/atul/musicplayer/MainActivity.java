@@ -110,14 +110,17 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void fetchMusicList() {
-        new Handler().post(() -> {
+        new Thread(() -> {
             List<String> carpetas = MPPreferences.getIncludedFolders(MainActivity.this);
             List<Music> musicList = carpetas.isEmpty()
                     ? MusicLibraryHelper.fetchMusicLibrary(MainActivity.this)
                     : MusicLibraryHelper.fetchMusicFromFolders(MainActivity.this, carpetas);
-            viewModel.setSongsList(musicList);
-            viewModel.parseFolderList(musicList);
-        });
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                viewModel.setSongsList(musicList);
+                viewModel.parseFolderList(musicList);
+            });
+        }).start();
     }
 
     public void setUpUiElements() {
