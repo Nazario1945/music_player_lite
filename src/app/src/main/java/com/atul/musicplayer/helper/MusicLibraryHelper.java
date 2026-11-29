@@ -28,6 +28,77 @@ import java.util.concurrent.TimeUnit;
 
 public class MusicLibraryHelper {
 
+    private static final String CACHE_FILE_NAME = "music_cache.json";
+
+    public static void saveCache(Context context, List<Music> list) {
+        try {
+            org.json.JSONArray arr = new org.json.JSONArray();
+            for (Music m : list) {
+                org.json.JSONObject o = new org.json.JSONObject();
+                o.put("artist", m.artist);
+                o.put("title", m.title);
+                o.put("displayName", m.displayName);
+                o.put("album", m.album);
+                o.put("relativePath", m.relativePath);
+                o.put("absolutePath", m.absolutePath);
+                o.put("year", m.year);
+                o.put("track", m.track);
+                o.put("startFrom", m.startFrom);
+                o.put("dateAdded", m.dateAdded);
+                o.put("id", m.id);
+                o.put("duration", m.duration);
+                o.put("albumId", m.albumId);
+                o.put("albumArt", m.albumArt != null ? m.albumArt.toString() : "");
+                arr.put(o);
+            }
+            java.io.File f = new java.io.File(context.getFilesDir(), CACHE_FILE_NAME);
+            java.io.FileWriter fw = new java.io.FileWriter(f);
+            fw.write(arr.toString());
+            fw.close();
+        } catch (Exception ignored) {}
+    }
+
+    public static List<Music> loadCache(Context context) {
+        List<Music> result = new ArrayList<>();
+        try {
+            java.io.File f = new java.io.File(context.getFilesDir(), CACHE_FILE_NAME);
+            if (!f.exists()) return result;
+            java.io.BufferedReader br = new java.io.BufferedReader(new java.io.FileReader(f));
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = br.readLine()) != null) sb.append(line);
+            br.close();
+            org.json.JSONArray arr = new org.json.JSONArray(sb.toString());
+            for (int i = 0; i < arr.length(); i++) {
+                org.json.JSONObject o = arr.getJSONObject(i);
+                result.add(new Music(
+                        o.optString("artist"),
+                        o.optString("title"),
+                        o.optString("displayName"),
+                        o.optString("album"),
+                        o.optString("relativePath"),
+                        o.optString("absolutePath"),
+                        o.optInt("year"),
+                        o.optInt("track"),
+                        o.optInt("startFrom"),
+                        o.optInt("dateAdded"),
+                        o.optLong("id"),
+                        o.optLong("duration"),
+                        o.optLong("albumId"),
+                        android.net.Uri.parse(o.optString("albumArt"))
+                ));
+            }
+        } catch (Exception ignored) {}
+        return result;
+    }
+
+    public static void clearCache(Context context) {
+        try {
+            java.io.File f = new java.io.File(context.getFilesDir(), CACHE_FILE_NAME);
+            if (f.exists()) f.delete();
+        } catch (Exception ignored) {}
+    }
+
     private static final String[] AUDIO_EXTS = new String[]{
             ".mp3", ".m4a", ".aac", ".opus", ".ogg", ".flac",
             ".wav", ".wma", ".amr", ".mid", ".mka", ".webm"

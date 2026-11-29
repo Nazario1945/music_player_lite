@@ -187,6 +187,7 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
 
     private void refreshMediaLibrary() {
         Toast.makeText(requireActivity(), R.string.refreshing_media_library, Toast.LENGTH_SHORT).show();
+        com.atul.musicplayer.helper.MusicLibraryHelper.clearCache(requireActivity().getApplicationContext());
         MPConstants.musicSelectListener.refreshMediaLibrary();
     }
 

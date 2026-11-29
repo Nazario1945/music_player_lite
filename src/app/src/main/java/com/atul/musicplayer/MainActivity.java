@@ -111,10 +111,20 @@ public class MainActivity extends AppCompatActivity
 
     private void fetchMusicList() {
         new Thread(() -> {
+            List<Music> cached = MusicLibraryHelper.loadCache(MainActivity.this);
+            if (!cached.isEmpty()) {
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    viewModel.setSongsList(cached);
+                    viewModel.parseFolderList(cached);
+                });
+                return;
+            }
             List<String> carpetas = MPPreferences.getIncludedFolders(MainActivity.this);
             List<Music> musicList = carpetas.isEmpty()
                     ? MusicLibraryHelper.fetchMusicLibrary(MainActivity.this)
                     : MusicLibraryHelper.fetchMusicFromFolders(MainActivity.this, carpetas);
+            MusicLibraryHelper.saveCache(MainActivity.this, musicList);
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 viewModel.setSongsList(musicList);
