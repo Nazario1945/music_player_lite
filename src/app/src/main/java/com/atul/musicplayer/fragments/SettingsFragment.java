@@ -62,7 +62,11 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
                         requireActivity().getContentResolver().takePersistableUriPermission(
                                 uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     } catch (Exception ignored) {}
-                    String path = uri.getPath();
+                    String docId = android.provider.DocumentsContract.getTreeDocumentId(uri);
+                    String path = null;
+                    if (docId != null && docId.startsWith("primary:")) {
+                        path = "/sdcard/" + docId.substring("primary:".length());
+                    }
                     List<String> list = new ArrayList<>();
                     if (path != null) list.add(path);
                     MPPreferences.storeIncludedFolders(requireActivity().getApplicationContext(), list);
