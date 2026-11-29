@@ -400,7 +400,12 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
                     android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, currentMusic.id);
 
             try {
-                mediaPlayer.setDataSource(context, trackUri);
+                java.io.File audioFile = (currentMusic.absolutePath != null) ? new java.io.File(currentMusic.absolutePath) : null;
+                if (audioFile != null && audioFile.isFile() && audioFile.canRead()) {
+                    mediaPlayer.setDataSource(audioFile.getAbsolutePath());
+                } else {
+                    mediaPlayer.setDataSource(context, trackUri);
+                }
                 mediaPlayer.prepareAsync();
                 setPlayerState(PlayerListener.State.PLAYING);
 
