@@ -13,7 +13,7 @@
         app:collapseIcon="@drawable/ic_close"
         app:menu="@menu/menu_albums"
         app:navigationIcon="@drawable/ic_close"
-        app:title="Albums"
+        app:title="@string/albums"
         app:titleTextColor="?android:attr/textColorPrimary" />
 
     <androidx.recyclerview.widget.RecyclerView

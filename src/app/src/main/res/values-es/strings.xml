@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Music Player Lite</string>
+    <string name="image">Imagen</string>
+    <string name="shuffle_button">Reproducción aleatoria</string>
+    <string name="album_art_dir">content://media/external/audio/albumart</string>
+    <string name="search">Buscar</string>
+    <string name="filter">Filtrar</string>
+    <string name="a_z">A-Z</string>
+    <string name="z_a">Z-A</string>
+    <string name="newest_first">Más recientes primero</string>
+    <string name="oldest_first">Más antiguos primero</string>
+    <string name="most_songs">Más canciones</string>
+    <string name="least_songs">Menos canciones</string>
+    <string name="most_albums">Más álbumes</string>
+    <string name="least_albums">Menos álbumes</string>
+    <string name="longest_dur">Mayor duración</string>
+    <string name="shortest_duration">Menor duración</string>
+    <string name="add_to_queue">Añadir a la cola</string>
+    <string name="more">Más</string>
+    <string name="ui">Interfaz</string>
+    <string name="select_accent_color">Seleccionar color de acento</string>
+    <string name="choose_your_favorite_color_of_choice">Elige tu color favorito</string>
+    <string name="huge_improve_in_performance_if_disabled">El rendimiento mejora considerablemente si se desactiva</string>
+    <string name="show_embedded_album_arts">Mostrar carátulas incrustadas</string>
+    <string name="now_playing">Reproduciendo ahora</string>
+    <string name="light">Claro</string>
+    <string name="dark">Oscuro</string>
+    <string name="automatic">Automático</string>
+    <string name="select_default_theme">Seleccionar tema predeterminado</string>
+    <string name="theme_mode_sub_text">Cambia la apariencia según tus preferencias</string>
+    <string name="general">GENERAL</string>
+    <string name="folder_option_sub">Las canciones de estas carpetas no aparecerán en la biblioteca</string>
+    <string name="folder_option_title">Seleccionar carpetas para excluir</string>
+    <string name="folder_dialog_title">EXCLUIR CARPETAS</string>
+    <string name="github">GitHub</string>
+    <string name="zero_time">00:00</string>
+    <string name="refresh_title">Actualizar la biblioteca multimedia</string>
+    <string name="refresh_subtitle">Buscaremos nuevas canciones en todas las carpetas</string>
+    <string name="rate_title">Valorar la aplicación</string>
+    <string name="rate_subtitle">Comparte tu opinión sobre la aplicación</string>
+    <string name="sleep_time_help">TEMPORIZADOR DE APAGADO</string>
+    <string name="sleep_timer_textbox_placeholder">Introduce los minutos</string>
+    <string name="add">Añadir</string>
+    <string name="stop">Detener</string>
+    <string name="cancel">Cancelar</string>
+    <string name="view_pager_title">Página principal</string>
+    <string name="tab_layout_title">Menú horizontal inferior</string>
+    <string name="auto_play_next_songs">Reproducir automáticamente la lista</string>
+    <string name="auto_play_summary">Al activarlo, la lista de canciones se reproducirá automáticamente</string>
+
+    <string name="permission_title">Solicitud de permiso</string>
+    <string name="permission_message">Activa el permiso de almacenamiento para acceder a los archivos multimedia.</string>
+    <string name="accept">Aceptar</string>
+    <string name="sleep_timer_error">Introduce los minutos para el temporizador</string>
+    <string name="folder_list_missing">No se encontró la lista de carpetas</string>
+    <string name="refreshing_media_library">Actualizando la biblioteca multimedia</string>
+    <string name="album_details_format">%1$s • %2$s • %3$s</string>
+    <string name="artist_details_format">%1$s • %2$s</string>
+
+    <plurals name="song_count">
+        <item quantity="one">%d canción</item>
+        <item quantity="other">%d canciones</item>
+    </plurals>
+    <plurals name="album_count">
+        <item quantity="one">%d álbum</item>
+        <item quantity="other">%d álbumes</item>
+    </plurals>
+
+    <string name="songs">Canciones</string>
+    <string name="albums">Álbumes</string>
+    <string name="artists">Artistas</string>
+    <string name="settings">Ajustes</string>
+</resources>

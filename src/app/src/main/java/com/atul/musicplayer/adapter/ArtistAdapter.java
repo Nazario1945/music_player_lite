@@ -37,9 +37,14 @@ public class ArtistAdapter extends RecyclerView.Adapter<ArtistAdapter.MyViewHold
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         holder.artistName.setText(artistList.get(position).name);
-        holder.artistHistory.setText(String.format(Locale.getDefault(), "%d Albums • %d Songs",
-                artistList.get(position).albumCount,
-                artistList.get(position).songCount));
+        int albums = artistList.get(position).albumCount;
+        int songs = artistList.get(position).songCount;
+        holder.artistHistory.setText(holder.itemView.getContext().getString(
+                R.string.artist_details_format,
+                holder.itemView.getContext().getResources().getQuantityString(
+                        R.plurals.album_count, albums, albums),
+                holder.itemView.getContext().getResources().getQuantityString(
+                        R.plurals.song_count, songs, songs)));
     }
 
     @Override

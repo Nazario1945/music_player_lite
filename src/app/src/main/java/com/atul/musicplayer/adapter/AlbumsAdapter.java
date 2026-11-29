@@ -39,10 +39,13 @@ public class AlbumsAdapter extends RecyclerView.Adapter<AlbumsAdapter.MyViewHold
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         holder.albumName.setText(albumList.get(position).title);
-        holder.albumDetails.setText(String.format(Locale.getDefault(), "%s • %s • %d songs",
+        int count = albumList.get(position).music.size();
+        holder.albumDetails.setText(holder.itemView.getContext().getString(
+                R.string.album_details_format,
                 albumList.get(position).music.get(0).artist,
                 albumList.get(position).year,
-                albumList.get(position).music.size()));
+                holder.itemView.getContext().getResources().getQuantityString(
+                        R.plurals.song_count, count, count)));
 
         Glide.with(holder.albumArt.getContext())
                 .load(albumList.get(position).music.get(0).albumArt)

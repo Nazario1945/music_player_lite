@@ -194,12 +194,12 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
 
             folderDialog.setOnDismissListener(dialog -> refreshMediaLibrary());
         } else {
-            Toast.makeText(requireActivity(), "Folder list missing", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireActivity(), R.string.folder_list_missing, Toast.LENGTH_SHORT).show();
         }
     }
 
     private void refreshMediaLibrary() {
-        Toast.makeText(requireActivity(), "Refreshing media library", Toast.LENGTH_SHORT).show();
+        Toast.makeText(requireActivity(), R.string.refreshing_media_library, Toast.LENGTH_SHORT).show();
         MPConstants.musicSelectListener.refreshMediaLibrary();
     }
 

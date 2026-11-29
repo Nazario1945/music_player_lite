@@ -18,7 +18,7 @@
             app:collapseIcon="@drawable/ic_close"
             app:menu="@menu/menu_settings"
             app:navigationIcon="@drawable/ic_close"
-            app:title="Settings"
+            app:title="@string/settings"
             app:titleTextColor="?android:attr/textColorPrimary" />
 
 

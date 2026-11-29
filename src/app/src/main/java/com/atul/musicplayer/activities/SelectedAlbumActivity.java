@@ -48,8 +48,8 @@ public class SelectedAlbumActivity extends AppCompatActivity {
         albumDetails = findViewById(R.id.album_details);
         toolbar = findViewById(R.id.search_toolbar);
         toolbar.setTitle(album.title);
-        toolbar.setSubtitle(String.format(Locale.getDefault(), "%d songs",
-                album.music.size()));
+        toolbar.setSubtitle(getResources().getQuantityString(
+                R.plurals.song_count, album.music.size(), album.music.size()));
 
         RecyclerView recyclerView = findViewById(R.id.songs_layout);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -79,10 +79,11 @@ public class SelectedAlbumActivity extends AppCompatActivity {
 
     private void setAlbumDataToUi() {
         albumName.setText(album.title);
-        albumDetails.setText(String.format(Locale.getDefault(), "%s . %s . %d songs",
+        albumDetails.setText(getString(R.string.album_details_format,
                 album.music.get(0).artist,
                 album.year,
-                album.music.size()));
+                getResources().getQuantityString(
+                        R.plurals.song_count, album.music.size(), album.music.size())));
 
         Glide.with(this)
                 .load(album.music.get(0).albumArt)

@@ -15,7 +15,7 @@
             app:collapseIcon="@drawable/ic_back"
             app:menu="@menu/menu_add_to_queue"
             app:navigationIcon="@drawable/ic_back"
-            app:title="Albums"
+            app:title="@string/albums"
             app:titleTextColor="?android:attr/textColorPrimary" />
 
         <RelativeLayout

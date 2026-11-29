@@ -143,9 +143,9 @@ public class MainActivity extends AppCompatActivity
         // required a dialog?
         if (PermissionHelper.requirePermissionRationale(context)) {
             new MaterialAlertDialogBuilder(context)
-                    .setTitle("Requesting permission")
-                    .setMessage("Enable storage permission for accessing the media files.")
-                    .setPositiveButton("Accept", (dialog, which) -> PermissionHelper.requestStoragePermission(context)).show();
+                    .setTitle(R.string.permission_title)
+                    .setMessage(R.string.permission_message)
+                    .setPositiveButton(R.string.accept, (dialog, which) -> PermissionHelper.requestStoragePermission(context)).show();
         } else {
             PermissionHelper.requestStoragePermission(context);
         }

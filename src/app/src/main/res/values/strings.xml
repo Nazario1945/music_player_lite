@@ -51,4 +51,25 @@
     <string name="auto_play_summary">when enabled, will play the song list automatically</string>
 
 
+
+    <string name="permission_title">Permission request</string>
+    <string name="permission_message">Enable storage permission to access media files.</string>
+    <string name="accept">Accept</string>
+    <string name="sleep_timer_error">Enter the minutes for the sleep timer</string>
+    <string name="folder_list_missing">Folder list not found</string>
+    <string name="refreshing_media_library">Refreshing media library</string>
+    <string name="album_details_format">%1$s • %2$s • %3$s</string>
+    <string name="artist_details_format">%1$s • %2$s</string>
+    <plurals name="song_count">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+    <plurals name="album_count">
+        <item quantity="one">%d album</item>
+        <item quantity="other">%d albums</item>
+    </plurals>
+    <string name="songs">Songs</string>
+    <string name="albums">Albums</string>
+    <string name="artists">Artists</string>
+    <string name="settings">Settings</string>
 </resources>

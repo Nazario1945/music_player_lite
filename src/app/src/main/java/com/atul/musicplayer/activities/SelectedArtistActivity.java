@@ -51,13 +51,16 @@ public class SelectedArtistActivity extends AppCompatActivity implements AlbumSe
         albumSongsCount = findViewById(R.id.album_song_count);
         toolbar = findViewById(R.id.search_toolbar);
         toolbar.setTitle(artist.name);
-        toolbar.setSubtitle(String.format(Locale.getDefault(), "%d albums • %d songs",
-                artist.albumCount, artist.songCount));
+        toolbar.setSubtitle(getString(R.string.artist_details_format,
+                getResources().getQuantityString(
+                        R.plurals.album_count, artist.albumCount, artist.albumCount),
+                getResources().getQuantityString(
+                        R.plurals.song_count, artist.songCount, artist.songCount)));
 
         Album defAlbum = artist.albums.get(0);
         albumTitle.setText(defAlbum.title);
-        albumSongsCount.setText(String.format(Locale.getDefault(), "%d songs",
-                defAlbum.music.size()));
+        albumSongsCount.setText(getResources().getQuantityString(
+                R.plurals.song_count, defAlbum.music.size(), defAlbum.music.size()));
 
         songsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         musicList.addAll(defAlbum.music);
@@ -99,7 +102,7 @@ public class SelectedArtistActivity extends AppCompatActivity implements AlbumSe
         songsAdapter.notifyDataSetChanged();
 
         albumTitle.setText(album.title);
-        albumSongsCount.setText(String.format(Locale.getDefault(), "%d Songs",
-                album.music.size()));
+        albumSongsCount.setText(getResources().getQuantityString(
+                R.plurals.song_count, album.music.size(), album.music.size()));
     }
 }

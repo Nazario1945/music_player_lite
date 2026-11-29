@@ -14,7 +14,7 @@
         app:collapseIcon="@drawable/ic_close"
         app:menu="@menu/menu_artists"
         app:navigationIcon="@drawable/ic_close"
-        app:title="Artists"
+        app:title="@string/artists"
         app:titleTextColor="?android:attr/textColorPrimary" />
 
     <androidx.recyclerview.widget.RecyclerView

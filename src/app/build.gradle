@@ -3,14 +3,6 @@ plugins {
 }
 
 android {
-    signingConfigs {
-        debug {
-            storeFile file('/home/atul/StudioProjects/keys/music_player_lite.jks')
-            storePassword 'musicplayerlite'
-            keyAlias 'musicplayerlite'
-            keyPassword 'musicplayerlite'
-        }
-    }
     compileSdk 35
 
     defaultConfig {

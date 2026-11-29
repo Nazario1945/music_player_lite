@@ -64,7 +64,7 @@ public class SleepTimerDialog extends BottomSheetDialog implements MinuteSelectL
 
         addSleepTimerButton.setOnClickListener(v -> {
             if (minutesEditText.getText() == null || minutesEditText.getText().toString().length() == 0) {
-                minutesLayout.setError("Please enter minutes for the timer");
+                minutesLayout.setError(getContext().getString(R.string.sleep_timer_error));
                 return;
             }
             int minutes = Integer.parseInt(minutesEditText.getText().toString());

@@ -85,3 +85,10 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 # lint/reports/
+
+# Añadidos locales (bloque traduccion-es)
+*.jks
+*.keystore
+*.bak_*
+src/app/build/
+src/.gradle/
