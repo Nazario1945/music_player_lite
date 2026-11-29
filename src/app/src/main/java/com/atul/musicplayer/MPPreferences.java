@@ -51,6 +51,21 @@ public class MPPreferences {
         getEditor(context).putString(MPConstants.SETTINGS_EXCLUDED_FOLDER, String.join(MPConstants.EXCLUDED_FOLDER_SEPARATOR, folders)).apply();
     }
 
+    public static void storeIncludedFolders(Context context, List<String> folders) {
+        folders.removeAll(Arrays.asList("", null));
+        getEditor(context).putString(MPConstants.SETTINGS_INCLUDED_FOLDERS, String.join(MPConstants.EXCLUDED_FOLDER_SEPARATOR, folders)).apply();
+    }
+
+    public static List<String> getIncludedFolders(Context context) {
+        try {
+            String raw = getSharedPref(context).getString(MPConstants.SETTINGS_INCLUDED_FOLDERS, "");
+            if (raw == null || raw.isEmpty()) return new ArrayList<>();
+            return new ArrayList<>(Arrays.asList(raw.split(MPConstants.EXCLUDED_FOLDER_SEPARATOR)));
+        } catch (Exception e) {
+            return new ArrayList<>();
+        }
+    }
+
     public static List<String> getExcludedFolders(Context context) {
         try {
             String[] folders = getSharedPref(context).getString(MPConstants.SETTINGS_EXCLUDED_FOLDER, "").split(MPConstants.EXCLUDED_FOLDER_SEPARATOR);

@@ -9,6 +9,8 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -132,7 +134,7 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
             setAutoPlay();
 
         else if (id == R.id.folder_options)
-            showFolderSelectionDialog();
+            pickMusicFolder();
 
         else if (id == R.id.refresh_options)
             refreshMediaLibrary();
@@ -143,6 +145,30 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
         super.onDestroy();
         if (folderDialog != null)
             folderDialog.dismiss();
+    }
+
+    private ActivityResultLauncher<android.net.Uri> mFolderPicker;
+
+    private void pickMusicFolder() {
+        if (mFolderPicker == null) {
+            mFolderPicker = registerForActivityResult(
+                    new ActivityResultContracts.OpenDocumentTree(),
+                    uri -> {
+                        if (uri == null) return;
+                        try {
+                            requireActivity().getContentResolver().takePersistableUriPermission(
+                                    uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        } catch (Exception ignored) {}
+                        String path = uri.getPath();
+                        List<String> list = new ArrayList<>();
+                        if (path != null) list.add(path);
+                        MPPreferences.storeIncludedFolders(requireActivity().getApplicationContext(), list);
+                        Toast.makeText(requireActivity(), "Carpeta guardada: " + path, Toast.LENGTH_LONG).show();
+                        refreshMediaLibrary();
+                    }
+            );
+        }
+        mFolderPicker.launch(null);
     }
 
     private void showFolderSelectionDialog() {

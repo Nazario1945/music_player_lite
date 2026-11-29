@@ -28,6 +28,69 @@ import java.util.concurrent.TimeUnit;
 
 public class MusicLibraryHelper {
 
+    private static final String[] AUDIO_EXTS = new String[]{
+            ".mp3", ".m4a", ".aac", ".opus", ".ogg", ".flac",
+            ".wav", ".wma", ".amr", ".mid", ".mka", ".webm"
+    };
+
+    public static List<Music> fetchMusicFromFolders(Context context, List<String> folders) {
+        List<Music> result = new ArrayList<>();
+        for (String folder : folders) {
+            java.io.File root = new java.io.File(folder);
+            if (root.exists() && root.isDirectory()) {
+                walkForAudio(root, result);
+            }
+        }
+        return result;
+    }
+
+    private static void walkForAudio(java.io.File dir, List<Music> out) {
+        java.io.File[] files = dir.listFiles();
+        if (files == null) return;
+        for (java.io.File f : files) {
+            if (f.isDirectory()) {
+                walkForAudio(f, out);
+                continue;
+            }
+            String lname = f.getName().toLowerCase(java.util.Locale.getDefault());
+            boolean ok = false;
+            for (String ext : AUDIO_EXTS) {
+                if (lname.endsWith(ext)) { ok = true; break; }
+            }
+            if (!ok) continue;
+
+            String title = f.getName();
+            int dot = title.lastIndexOf('.');
+            if (dot > 0) title = title.substring(0, dot);
+
+            String album = dir.getName();
+            String artist = (dir.getParentFile() != null) ? dir.getParentFile().getName() : "Desconocido";
+            long id = f.getAbsolutePath().hashCode();
+            long albumId = album.hashCode();
+            long duration = 0;
+
+            try {
+                android.media.MediaMetadataRetriever mmr = new android.media.MediaMetadataRetriever();
+                mmr.setDataSource(f.getAbsolutePath());
+                String d = mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION);
+                if (d != null) duration = Long.parseLong(d);
+                String a = mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_ARTIST);
+                if (a != null && !a.isEmpty()) artist = a;
+                String al = mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_ALBUM);
+                if (al != null && !al.isEmpty()) album = al;
+                mmr.release();
+            } catch (Exception ignored) {}
+
+            android.net.Uri albumArt = android.net.Uri.parse("");
+
+            out.add(new Music(
+                    artist, title, f.getName(), album, album + "/", f.getAbsolutePath(),
+                    0, 0, 0, 0,
+                    id, duration, albumId, albumArt
+            ));
+        }
+    }
+
     public static List<Music> fetchMusicLibrary(Context context) {
         String collection;
         List<Music> musicList = new ArrayList<>();

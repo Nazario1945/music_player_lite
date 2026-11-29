@@ -111,7 +111,10 @@ public class MainActivity extends AppCompatActivity
 
     private void fetchMusicList() {
         new Handler().post(() -> {
-            List<Music> musicList = MusicLibraryHelper.fetchMusicLibrary(MainActivity.this);
+            List<String> carpetas = MPPreferences.getIncludedFolders(MainActivity.this);
+            List<Music> musicList = carpetas.isEmpty()
+                    ? MusicLibraryHelper.fetchMusicLibrary(MainActivity.this)
+                    : MusicLibraryHelper.fetchMusicFromFolders(MainActivity.this, carpetas);
             viewModel.setSongsList(musicList);
             viewModel.parseFolderList(musicList);
         });
