@@ -13,7 +13,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager.widget.ViewPager;
@@ -67,7 +66,6 @@ public class MainActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setTheme(ThemeHelper.getTheme(MPPreferences.getTheme(MainActivity.this)));
-        AppCompatDelegate.setDefaultNightMode(MPPreferences.getThemeMode(MainActivity.this));
         setContentView(R.layout.activity_main);
         MPConstants.musicSelectListener = this;
 

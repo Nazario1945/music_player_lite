@@ -3,7 +3,6 @@ package com.atul.musicplayer;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import androidx.appcompat.app.AppCompatDelegate;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -45,14 +44,6 @@ public class MPPreferences {
 
     public static boolean getAutoPlay(Context context) {
         return getSharedPref(context).getBoolean(MPConstants.SETTINGS_AUTO_PLAY, true);
-    }
-
-    public static void storeThemeMode(Context context, int theme) {
-        getEditor(context).putInt(MPConstants.SETTINGS_THEME_MODE, theme).apply();
-    }
-
-    public static int getThemeMode(Context context) {
-        return getSharedPref(context).getInt(MPConstants.SETTINGS_THEME_MODE, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
     }
 
     public static void storeExcludedFolders(Context context, List<String> folders) {

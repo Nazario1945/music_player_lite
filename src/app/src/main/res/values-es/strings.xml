@@ -24,11 +24,7 @@
     <string name="huge_improve_in_performance_if_disabled">El rendimiento mejora considerablemente si se desactiva</string>
     <string name="show_embedded_album_arts">Mostrar carátulas incrustadas</string>
     <string name="now_playing">Reproduciendo ahora</string>
-    <string name="light">Claro</string>
-    <string name="dark">Oscuro</string>
     <string name="automatic">Automático</string>
-    <string name="select_default_theme">Seleccionar tema predeterminado</string>
-    <string name="theme_mode_sub_text">Cambia la apariencia según tus preferencias</string>
     <string name="general">GENERAL</string>
     <string name="folder_option_sub">Las canciones de estas carpetas no aparecerán en la biblioteca</string>
     <string name="folder_option_title">Seleccionar carpetas para excluir</string>

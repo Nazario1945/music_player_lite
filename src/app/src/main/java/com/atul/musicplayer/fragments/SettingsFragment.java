@@ -6,11 +6,9 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -36,8 +34,6 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
     private RecyclerView accentView;
     private boolean state;
     private boolean autoPlayState;
-    private LinearLayout chipLayout;
-    private ImageView currentThemeMode;
 
     private List<Folder> folderList;
     private MaterialToolbar toolbar;
@@ -73,13 +69,10 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
         SwitchMaterial switchMaterial = view.findViewById(R.id.album_switch);
         SwitchMaterial autoPlaySwitch = view.findViewById(R.id.auto_play_switch);
         accentView = view.findViewById(R.id.accent_view);
-        chipLayout = view.findViewById(R.id.chip_layout);
-        currentThemeMode = view.findViewById(R.id.current_theme_mode);
         toolbar = view.findViewById(R.id.toolbar);
 
         LinearLayout accentOption = view.findViewById(R.id.accent_option);
         LinearLayout albumOption = view.findViewById(R.id.album_options);
-        LinearLayout themeModeOption = view.findViewById(R.id.theme_mode_option);
         LinearLayout folderOption = view.findViewById(R.id.folder_options);
         LinearLayout refreshOption = view.findViewById(R.id.refresh_options);
 
@@ -87,7 +80,6 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
         autoPlayState = MPPreferences.getAutoPlay(requireActivity().getApplicationContext());
         switchMaterial.setChecked(state);
         autoPlaySwitch.setChecked(autoPlayState);
-        setCurrentThemeMode();
 
         accentView.setLayoutManager(new LinearLayoutManager(getActivity(), RecyclerView.HORIZONTAL, false));
         accentView.setAdapter(new AccentAdapter(getActivity()));
@@ -96,13 +88,8 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
         albumOption.setOnClickListener(this);
         switchMaterial.setOnClickListener(this);
         autoPlaySwitch.setOnClickListener(this);
-        themeModeOption.setOnClickListener(this);
         folderOption.setOnClickListener(this);
         refreshOption.setOnClickListener(this);
-
-        view.findViewById(R.id.night_chip).setOnClickListener(this);
-        view.findViewById(R.id.light_chip).setOnClickListener(this);
-        view.findViewById(R.id.auto_chip).setOnClickListener(this);
         view.findViewById(R.id.review_options).setOnClickListener(this);
 
         setUpOptions();
@@ -110,7 +97,6 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
         return view;
 
     }
-
 
     private void setUpOptions() {
         toolbar.setOnMenuItemClickListener(item -> {
@@ -129,19 +115,6 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
         toolbar.setNavigationOnClickListener(v -> requireActivity().finish());
     }
 
-    private void setCurrentThemeMode() {
-        int mode = MPPreferences.getThemeMode(requireActivity().getApplicationContext());
-
-        if (mode == AppCompatDelegate.MODE_NIGHT_NO)
-            currentThemeMode.setImageResource(R.drawable.ic_theme_mode_light);
-
-        else if (mode == AppCompatDelegate.MODE_NIGHT_YES)
-            currentThemeMode.setImageResource(R.drawable.ic_theme_mode_night);
-
-        else
-            currentThemeMode.setImageResource(R.drawable.ic_theme_mode_auto);
-    }
-
     @Override
     public void onClick(View v) {
         int id = v.getId();
@@ -157,27 +130,6 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
 
         else if (id == R.id.auto_play_switch)
             setAutoPlay();
-
-        else if (id == R.id.theme_mode_option) {
-            int mode = chipLayout.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE;
-            chipLayout.setVisibility(mode);
-        } else if (id == R.id.night_chip)
-            selectTheme(AppCompatDelegate.MODE_NIGHT_YES);
-
-        else if (id == R.id.light_chip)
-            selectTheme(AppCompatDelegate.MODE_NIGHT_NO);
-
-        else if (id == R.id.auto_chip)
-            selectTheme(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-
-        else if (id == R.id.folder_options)
-            showFolderSelectionDialog();
-
-        else if (id == R.id.refresh_options) {
-            refreshMediaLibrary();
-        } else if (id == R.id.review_options) {
-            setUpRateReview();
-        }
     }
 
     @Override
@@ -201,11 +153,6 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
     private void refreshMediaLibrary() {
         Toast.makeText(requireActivity(), R.string.refreshing_media_library, Toast.LENGTH_SHORT).show();
         MPConstants.musicSelectListener.refreshMediaLibrary();
-    }
-
-    private void selectTheme(int theme) {
-        AppCompatDelegate.setDefaultNightMode(theme);
-        MPPreferences.storeThemeMode(requireActivity().getApplicationContext(), theme);
     }
 
     private void setAlbumRequest() {
