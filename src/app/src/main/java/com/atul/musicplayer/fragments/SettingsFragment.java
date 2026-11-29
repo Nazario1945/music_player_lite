@@ -53,6 +53,23 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         viewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
+
+        mFolderPicker = registerForActivityResult(
+                new ActivityResultContracts.OpenDocumentTree(),
+                uri -> {
+                    if (uri == null) return;
+                    try {
+                        requireActivity().getContentResolver().takePersistableUriPermission(
+                                uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    } catch (Exception ignored) {}
+                    String path = uri.getPath();
+                    List<String> list = new ArrayList<>();
+                    if (path != null) list.add(path);
+                    MPPreferences.storeIncludedFolders(requireActivity().getApplicationContext(), list);
+                    Toast.makeText(requireActivity(), "Carpeta guardada: " + path, Toast.LENGTH_LONG).show();
+                    refreshMediaLibrary();
+                }
+        );
     }
 
     @Override
@@ -150,24 +167,6 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
     private ActivityResultLauncher<android.net.Uri> mFolderPicker;
 
     private void pickMusicFolder() {
-        if (mFolderPicker == null) {
-            mFolderPicker = registerForActivityResult(
-                    new ActivityResultContracts.OpenDocumentTree(),
-                    uri -> {
-                        if (uri == null) return;
-                        try {
-                            requireActivity().getContentResolver().takePersistableUriPermission(
-                                    uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                        } catch (Exception ignored) {}
-                        String path = uri.getPath();
-                        List<String> list = new ArrayList<>();
-                        if (path != null) list.add(path);
-                        MPPreferences.storeIncludedFolders(requireActivity().getApplicationContext(), list);
-                        Toast.makeText(requireActivity(), "Carpeta guardada: " + path, Toast.LENGTH_LONG).show();
-                        refreshMediaLibrary();
-                    }
-            );
-        }
         mFolderPicker.launch(null);
     }
 
