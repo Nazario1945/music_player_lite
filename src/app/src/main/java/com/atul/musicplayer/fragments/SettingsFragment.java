@@ -130,6 +130,12 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
 
         else if (id == R.id.auto_play_switch)
             setAutoPlay();
+
+        else if (id == R.id.folder_options)
+            showFolderSelectionDialog();
+
+        else if (id == R.id.refresh_options)
+            refreshMediaLibrary();
     }
 
     @Override
