@@ -26,8 +26,8 @@
     <string name="now_playing">Reproduciendo ahora</string>
     <string name="automatic">Automático</string>
     <string name="general">GENERAL</string>
-    <string name="folder_option_sub">Las canciones de estas carpetas no aparecerán en la biblioteca</string>
-    <string name="folder_option_title">Seleccionar carpetas para excluir</string>
+    <string name="folder_option_sub">Solo se mostrarán las canciones de esta carpeta y sus subcarpetas</string>
+    <string name="folder_option_title">Seleccionar carpeta de música</string>
     <string name="folder_dialog_title">EXCLUIR CARPETAS</string>
     <string name="github">GitHub</string>
     <string name="zero_time">00:00</string>
