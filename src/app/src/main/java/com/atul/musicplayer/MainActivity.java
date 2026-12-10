@@ -1,6 +1,10 @@
 package com.atul.musicplayer;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.widget.Toast;
+import com.atul.musicplayer.helper.ExternalAudioHelper;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -99,6 +103,39 @@ public class MainActivity extends AppCompatActivity
         play_pause.setOnClickListener(this);
         playerLayout.setOnClickListener(this);
         queue.setOnClickListener(this);
+
+        if (savedInstanceState == null) recibirAudio(getIntent());
+    }
+
+    private Uri audioPendiente;
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        recibirAudio(intent);
+    }
+
+    private void recibirAudio(Intent intent) {
+        if (intent == null || !Intent.ACTION_VIEW.equals(intent.getAction())
+                || intent.getData() == null) return;
+        if ((intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
+        audioPendiente = intent.getData();
+        abrirPendiente();
+    }
+
+    private void abrirPendiente() {
+        if (audioPendiente == null || playerManager == null) return;
+        Uri uri = audioPendiente;
+        audioPendiente = null;
+        new Thread(() -> {
+            Music music = ExternalAudioHelper.fromUri(getApplicationContext(), uri);
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (music != null) playerManager.setMusic(music);
+                else Toast.makeText(this, "No se pudo abrir el audio", Toast.LENGTH_SHORT).show();
+            });
+        }).start();
     }
 
     private void setPlayerView() {
@@ -218,6 +255,7 @@ public class MainActivity extends AppCompatActivity
     public void onPrepared() {
         playerManager = playerBuilder.getPlayerManager();
         setPlayerView();
+        abrirPendiente();
     }
 
     @Override
