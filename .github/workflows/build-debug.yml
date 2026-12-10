@@ -1,8 +1,6 @@
 name: Build Debug APK
 
 on:
-  push:
-    branches: [ "traduccion-es" ]
   workflow_dispatch:
 
 permissions:
